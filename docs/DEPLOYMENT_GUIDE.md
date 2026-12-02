@@ -75,8 +75,10 @@ git push -u origin main
    - **Secrets:** paste the following, using your real key:
      ```toml
      GEMINI_API_KEY = "paste-your-real-key-here"
-     GEMINI_MODEL = "gemini-3.6-flash"
+     GEMINI_MODEL = "gemini-3.5-flash-lite"
+     GEMINI_FALLBACK_MODELS = ["gemini-3.1-flash-lite"]
      ```
+     The last line is optional. It lists models to use if the main one is busy.
    - Click **Save**.
 5. Click **Deploy**. Streamlit installs the packages from `requirements.txt`, which takes about 2–5 minutes the first time. You can watch the progress in the log panel.
 
@@ -115,7 +117,8 @@ git push -u origin main
 | "No API key found in Streamlit secrets" | Secrets not saved, or wrong name | Secrets must say exactly `GEMINI_API_KEY = "..."`, with the quotes. Save and reboot the app |
 | "Gemini rejected the API key" | Wrong or deleted key | Create a new key in AI Studio and update Secrets |
 | "Model not found" | Model name typo, or the model isn't available to your key | Check `GEMINI_MODEL` in Secrets. Try another model listed in AI Studio |
-| "Rate limit / quota reached" | Free tier limit hit | Wait a minute and try again, or check your quota in AI Studio |
+| "Rate limit / quota reached" (429) | Free tier requests-per-minute limit hit | Wait 1–2 minutes and try again, or check your quota in AI Studio |
+| "Gemini is overloaded right now" (503) | Google's servers for that model are busy. This is temporary and not a bug in your app | Wait a few minutes and retry. The app already retries and falls back to `GEMINI_FALLBACK_MODELS` automatically. You can also set `GEMINI_MODEL` to a less busy model |
 | "No text found in this PDF" | The PDF is a scanned image | Upload a DOCX or paste the resume text |
 | App stuck on "Your app is in the oven" | First install is still running | Wait 5 minutes. If it fails, read the log for the error line |
 

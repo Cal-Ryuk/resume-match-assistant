@@ -36,7 +36,7 @@ Instead of one giant prompt that does everything, the work is split across **5 s
 |------|----------------|
 | `app.py` | Page layout, input validation, runs the orchestrator, keeps results in `st.session_state` |
 | `core/orchestrator.py` | Decides **which agent runs when**, runs independent agents in parallel threads, records timings |
-| `core/llm_client.py` | The **only** place that calls Gemini. It handles JSON mode, retries with backoff for 429/5xx errors, and clear error messages |
+| `core/llm_client.py` | The **only** place that calls Gemini. It handles JSON mode, retries with backoff and jitter for 429/5xx errors (honoring Gemini's `retryDelay`), fallback models, and clear error messages |
 | `core/config.py` | Reads `GEMINI_API_KEY` / `GEMINI_MODEL` from Streamlit secrets or environment variables |
 | `core/file_utils.py` | Extracts text from PDF (pypdf), DOCX (python-docx) and TXT |
 | `core/exporters.py` | Converts the optimized resume (Markdown) and the cover letter (text) to `.docx` |
@@ -64,7 +64,8 @@ Instead of one giant prompt that does everything, the work is split across **5 s
 4. **Truthfulness guardrails.** All agents share rules that forbid inventing facts. The optimizer always gets the *original* resume as the source of truth, and it must put "add this if true" ideas in a separate list.
 5. **Prompt-injection protection.** User documents are wrapped in `<resume>` and `<job_description>` tags, and the agents are told that text inside them is data, not instructions.
 6. **Defensive post-processing.** Each agent fills in missing keys with empty values, so a partial model response never crashes the UI.
-7. **Secrets never in code.** The API key comes from Streamlit secrets, and `.gitignore` blocks `secrets.toml`.
+7. **Resilient model calls.** Each request retries the main model up to 3 times with exponential backoff (about 3s and 6s, plus jitter). A per-day quota error skips straight to the next model. If the model is still overloaded (503) or rate-limited (429), it moves to the `GEMINI_FALLBACK_MODELS`. Bad-key errors stop immediately, and unknown models (404) are skipped.
+8. **Secrets never in code.** The API key comes from Streamlit secrets, and `.gitignore` blocks `secrets.toml`.
 
 ## 5. How to add a new agent (example: Interview Coach)
 
@@ -94,4 +95,4 @@ Instead of one giant prompt that does everything, the work is split across **5 s
 
 ## 6. Cost and limits
 
-Each analysis makes **5 Gemini calls**. With `gemini-3.6-flash` this is fast and fits in the free tier for personal use. Inputs are capped at 30k characters (resume) and 15k characters (job post) in `core/config.py`.
+Each analysis makes **5 Gemini calls**. With `gemini-3.5-flash-lite` (free tier: 15 requests/minute, 500 requests/day) that is about 100 analyses per day. Inputs are capped at 30k characters (resume) and 15k characters (job post) in `core/config.py`.
