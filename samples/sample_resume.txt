@@ -1,0 +1,38 @@
+ALEX MORGAN
+Python Developer
+Email: alex.morgan@example.com | Phone: +1 555 0100 | Location: Remote
+GitHub: github.com/alexmorgan-example | LinkedIn: linkedin.com/in/alexmorgan-example
+
+SUMMARY
+Python developer with 3 years of experience building backend services and data scripts.
+Comfortable with SQL databases, REST APIs and automating reporting workflows.
+
+SKILLS
+Languages: Python, SQL, JavaScript (basic)
+Frameworks & Libraries: Flask, Pandas, NumPy, Requests
+Databases: PostgreSQL, MySQL
+Tools: Git, Docker, Linux, Jira
+Cloud: Google Cloud Platform (BigQuery, Cloud Storage)
+Soft skills: Communication, problem solving, mentoring
+
+EXPERIENCE
+Python Developer - BrightLeaf Software (Jan 2023 - Present)
+- Built and maintained Flask REST APIs used by 3 internal teams.
+- Wrote Python scripts that pull data from PostgreSQL and generate weekly sales reports, saving the finance team about 6 hours per week.
+- Moved reporting data from MySQL to BigQuery with a colleague.
+- Wrote unit tests with pytest and set up a basic GitHub Actions pipeline.
+
+Junior Developer - Pixel Harbor Agency (Jun 2021 - Dec 2022)
+- Developed small automation scripts in Python for client data cleanup.
+- Maintained MySQL databases and wrote SQL queries for client dashboards.
+- Helped onboard and mentor 2 interns.
+
+EDUCATION
+B.Sc. Computer Science - Riverside State University (2021)
+
+PROJECTS
+Weather Data Pipeline - Python script that collects public weather API data every hour, cleans it with Pandas and stores it in PostgreSQL.
+Expense Tracker API - Flask + SQLite REST API with JWT authentication.
+
+CERTIFICATIONS
+Google Cloud Digital Leader (2023)

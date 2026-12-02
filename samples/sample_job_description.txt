@@ -1,0 +1,33 @@
+Data Engineer - Northwind Analytics (Remote)
+
+About us
+Northwind Analytics helps retail companies make better decisions with data. We value ownership, curiosity and clear communication.
+
+The role
+We are looking for a Data Engineer to design, build and maintain the data pipelines that power our analytics products. You will work closely with analysts and data scientists to deliver reliable, well-modeled data.
+
+Responsibilities
+- Design, build and maintain batch and streaming ETL/ELT pipelines.
+- Model data in our cloud data warehouse (BigQuery) for analytics and reporting.
+- Orchestrate workflows with Apache Airflow.
+- Ensure data quality with testing, monitoring and alerting.
+- Optimize SQL queries and pipeline performance and cost.
+- Collaborate with analysts to define data requirements.
+
+Requirements
+- 2+ years of experience as a Data Engineer, Backend Engineer or similar role.
+- Strong Python and SQL skills.
+- Experience with a cloud platform (GCP preferred, AWS acceptable).
+- Experience with a data warehouse such as BigQuery, Snowflake or Redshift.
+- Experience with workflow orchestration (Airflow or similar).
+- Familiarity with Git and CI/CD.
+- Bachelor's degree in Computer Science or a related field, or equivalent experience.
+
+Nice to have
+- dbt for data transformation.
+- Streaming tools such as Kafka or Pub/Sub.
+- Docker and Kubernetes.
+- Data modeling (star schema, dimensional modeling).
+
+What we offer
+Fully remote work, learning budget, flexible hours.
