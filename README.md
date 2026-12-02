@@ -8,7 +8,7 @@ A **multi-agent AI application** that compares your resume with a job descriptio
 - ✉️ **Draft a tailored cover letter** in the tone you choose
 - ⬇️ **Download** everything as Word (.docx), Markdown or text
 
-Built with **Python**, **Streamlit** and **Google Gemini** (`gemini-3.6-flash`).
+Built with **Python**, **Streamlit** and **Google Gemini** (`gemini-3.5-flash-lite`).
 
 ---
 
@@ -83,7 +83,7 @@ resume-match-assistant/
 4. In **Advanced settings → Secrets**, paste:
    ```toml
    GEMINI_API_KEY = "your-key-here"
-   GEMINI_MODEL = "gemini-3.6-flash"
+   GEMINI_MODEL = "gemini-3.5-flash-lite"
    ```
 5. Click **Deploy**. 🎉
 
@@ -96,7 +96,8 @@ For full step-by-step instructions and troubleshooting, see **[docs/DEPLOYMENT_G
 | Secret | Required | Default | Description |
 |--------|----------|---------|-------------|
 | `GEMINI_API_KEY` | ✅ | – | Your Google Gemini API key |
-| `GEMINI_MODEL` | ❌ | `gemini-3.6-flash` | Any Gemini model name |
+| `GEMINI_MODEL` | ❌ | `gemini-3.5-flash-lite` | Any Gemini model name |
+| `GEMINI_FALLBACK_MODELS` | ❌ | `["gemini-3.1-flash-lite"]` | Models tried if the main one is overloaded or rate-limited. Use `[]` to disable |
 
 If no key is found in secrets, the app shows a password box in the sidebar so you can paste a key for quick testing.
 
@@ -113,7 +114,7 @@ If no key is found in secrets, the app shows a password box in the sidebar so yo
 
 - Scanned or image-only PDFs can't be read. Use a text PDF or DOCX, or paste the text.
 - Scores are AI estimates to guide you, not a guarantee of how a real ATS will rank you.
-- The free Gemini tier has rate limits. If you hit one, wait a minute and retry.
+- The free Gemini tier has rate limits, and popular models are sometimes overloaded (503). The app retries with backoff and falls back to other models automatically. If everything is busy, wait a few minutes and retry.
 
 ## 🧩 Tech stack
 

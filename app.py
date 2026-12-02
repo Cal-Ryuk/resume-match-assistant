@@ -19,6 +19,7 @@ from core.config import (  # noqa: E402  (imports after set_page_config on purpo
     MAX_RESUME_CHARS,
     MIN_INPUT_CHARS,
     get_api_key,
+    get_fallback_models,
     get_model_name,
 )
 from core.file_utils import SUPPORTED_TYPES, extract_text_from_upload  # noqa: E402
@@ -46,7 +47,7 @@ def load_sample_data() -> None:
 
 
 def clear_all() -> None:
-    for key in ("result", "resume_text", "job_text", "candidate_notes"):
+    for key in ("result", "models_used", "resume_text", "job_text", "candidate_notes"):
         st.session_state.pop(key, None)
 
 
@@ -68,7 +69,10 @@ with st.sidebar:
         )
 
     model_name = get_model_name()
+    fallback_models = get_fallback_models()
     st.caption(f"Model: `{model_name}`")
+    if fallback_models:
+        st.caption("Fallback if busy: " + ", ".join(f"`{m}`" for m in fallback_models))
 
     tone = st.selectbox("Cover letter tone", COVER_LETTER_TONES, index=0)
 
@@ -156,7 +160,7 @@ if run_clicked:
             st.warning(f"Job description is very long - only the first {MAX_JD_CHARS:,} characters are used.")
             job_text = job_text[:MAX_JD_CHARS]
 
-        with st.status("🤖 Agents are working...", expanded=True) as status:
+        with st.status("🤖 Agents are working... (this can take up to a minute)", expanded=True) as status:
             progress_bar = st.progress(0.0)
 
             def on_progress(step: int, total: int, message: str) -> None:
@@ -164,7 +168,8 @@ if run_clicked:
                 progress_bar.progress((step - 1) / total)
 
             try:
-                orchestrator = Orchestrator(GeminiClient(api_key=api_key, model=model_name))
+                client = GeminiClient(api_key=api_key, model=model_name, fallback_models=fallback_models)
+                orchestrator = Orchestrator(client)
                 result = orchestrator.run(
                     resume_text=resume_text,
                     job_text=job_text,
@@ -187,6 +192,7 @@ if run_clicked:
                     expanded=False,
                 )
                 st.session_state["result"] = result
+                st.session_state["models_used"] = sorted(client.models_used)
 
 
 # ---------------------------------------------------------------------- #
@@ -195,6 +201,12 @@ if run_clicked:
 result = st.session_state.get("result")
 if result:
     st.divider()
+    used = st.session_state.get("models_used", [])
+    if used and used != [model_name]:
+        st.info(
+            f"`{model_name}` was busy, so some agents used a fallback model. "
+            "Models that answered: " + ", ".join(f"`{m}`" for m in used)
+        )
     tab_match, tab_resume, tab_letter, tab_agents = st.tabs(
         ["📊 Match Report", "📝 Optimized Resume", "✉️ Cover Letter", "🔍 Agent Outputs"]
     )
